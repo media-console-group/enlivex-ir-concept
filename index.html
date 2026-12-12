@@ -1,0 +1,784 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add('js')</script>
+<title>Enlivex Ltd. (Nasdaq: ENLV) | Investor Relations Concept</title>
+<meta name="description" content="An independent design concept for the Enlivex (Nasdaq: ENLV) investor relations page. Not affiliated with Enlivex Ltd.; the official IR site is https://investors.enlivex.com/.">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,300..800;1,400&amp;family=Manrope:wght@400..700&amp;family=Azeret+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+/* mc:tokens */
+:root{
+  /* palette.mjs --brand "#0248f7" --strategy committed  (committed)
+     accent   #0248f7 oklch(0.504 0.264 263.5)
+     measured: white on --accent-ink 7.73:1, --accent-ink on --paper 7.51:1, --text-mid on --tint 5.65:1 */
+  --H: 263.5; --Hn: 263.5;
+  --accent:        oklch(0.504 0.264 263.5); /* bright: fills on light stock; text only on dark where --check proves >= 4.5; real */
+  --accent-lo:     oklch(0.504 0.264 263.5 / 0.14);
+  --accent-lt:     oklch(0.86 0.068 263.5); /* bright accent ON dark surfaces */
+  --accent-ink:    oklch(0.46 0.244 263.5); /* TEXT, links, primary-button background */
+  --accent-ink-d:  oklch(0.40 0.212 263.5); /* hover */
+  --ink:           oklch(0.26 0.010 263.5); /* headings */
+  --deep:          oklch(0.25 0.060 263.5); /* permanently dark band */
+  --deep-2:        oklch(0.18 0.048 263.5); /* gravest band / footer */
+  --paper:         oklch(0.99 0.004 263.5);
+  --card:          oklch(0.996 0.001 263.5);
+  --tint:          oklch(0.965 0.016 263.5); /* .sec-tint band, concept note, card interiors */
+  --tint-2:        oklch(0.91 0.035 263.5); /* borders, ghost outlines, the darker of two light bands */
+  --text:          oklch(0.31 0.009 263.5);
+  --text-mid:      oklch(0.49 0.011 263.5);
+  --line:          oklch(0.30 0.010 263.5 / 0.13);
+  --line-d:        oklch(0.98 0.009 263.5 / 0.14);
+  /* surface-slot defaults (foundation surface block); retune in surface.css */
+  --sheet-edge:    oklch(0.40 0.212 263.5 / 0.26);
+  --blind:         oklch(1.00 0.000 0 / 0.5);
+  --blind-k:       oklch(1.00 0.000 0 / 0.85);
+  --sheet-neg:     oklch(0.98 0.009 263.5 / 0.05);
+  --serif:         'Urbanist', system-ui, sans-serif;
+  --sans:          'Manrope', system-ui, sans-serif;
+  --mono:          'Azeret Mono', ui-monospace, monospace;
+  --wrap: 1140px; --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* mc:substrate 9576b9be1505 */
+/* mediaconsole substrate: inlined by scripts/scaffold.mjs, identical on every page. Never edit or retype it;
+   override in page/layer.css or page/surface.css (both load after it). Band: all. Hue-parametric: colours are
+   tokens or oklch(... var(--Hn)). Integrity: opaque nav, content visible without JS, print and forced-colors safe. */
+:where(:root){--wrap:1140px;--ease:cubic-bezier(0.22, 1, 0.36, 1)}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;scroll-padding-top:88px}
+body{font-family:var(--sans);color:var(--text);background:var(--paper);font-size:16px;line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none} img,svg{display:block;max-width:100%} button{font:inherit;cursor:pointer}
+::selection{background:var(--accent-lt);color:var(--deep)}
+:focus-visible{outline:2px solid var(--accent-ink);outline-offset:3px;border-radius:2px}
+.sec-dark :focus-visible,.snapshot :focus-visible,footer :focus-visible{outline-color:var(--accent-lt)}
+.wrap{width:min(var(--wrap),100% - 44px);margin-inline:auto}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip-link{position:absolute;left:12px;top:-60px;z-index:200;background:var(--deep);color:#fff;padding:10px 16px;border-radius:6px;font-size:.85rem;transition:top .2s var(--ease)}
+.skip-link:focus{top:12px}
+.concept-note{background:var(--tint);color:var(--accent-ink-d);font-size:.78rem;text-align:center;padding:8px 16px;position:relative;z-index:101}
+.concept-note a{color:inherit;font-weight:600;text-decoration:underline}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.08;letter-spacing:-.01em;color:var(--ink)}
+h1{font-size:clamp(2.35rem,5.3vw,4rem)} h2{font-size:clamp(1.7rem,3.4vw,2.5rem)} h3{font-size:clamp(1.15rem,2vw,1.4rem)}
+p{max-width:68ch}
+.eyebrow{font-family:var(--mono);font-size:.72rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-ink);display:inline-flex;align-items:center;gap:9px;margin-bottom:16px}
+.eyebrow::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none}
+.lead{font-size:clamp(1.08rem,1.7vw,1.3rem);line-height:1.55;color:var(--text-mid)}
+/* four house buttons: primary + ghost on light stock, primary-light + ghost-light on dark stock.
+   Text on dark uses --accent-lt, never --accent (D16: --accent may be a mid-L real brand colour; it is a fill). */
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:11px 22px;border-radius:8px;font-family:var(--sans);font-size:.82rem;font-weight:600;letter-spacing:.02em;border:1.5px solid transparent;background:transparent;transition:background .2s var(--ease),border-color .2s var(--ease),color .2s var(--ease),transform .2s var(--ease)}
+.btn:hover{transform:translateY(-1px)} .btn .arw{font-family:var(--mono);transition:transform .2s var(--ease)} .btn:hover .arw{transform:translateX(3px)}
+.btn-primary{background:var(--accent-ink);color:#fff} .btn-primary:hover{background:var(--accent-ink-d)}
+.btn-ghost{border-color:var(--tint-2);color:var(--accent-ink)} .btn-ghost:hover{background:var(--tint);border-color:var(--accent-ink)}
+.btn-primary-light{background:var(--accent-lt);color:var(--deep)} .btn-primary-light:hover{background:var(--tint)}
+.btn-ghost-light{border-color:oklch(0.98 0.01 var(--Hn)/.4);color:#fff} .btn-ghost-light:hover{background:oklch(0.98 0.01 var(--Hn)/.1)}
+/* nav: opaque by rule (no translucency, no blur); markup is emitted by scaffold.mjs from page.json */
+.site-nav{position:sticky;top:0;z-index:100;background:var(--paper);border-bottom:1px solid var(--line);transition:box-shadow .3s var(--ease)}
+.site-nav.scrolled{box-shadow:0 6px 24px oklch(0.3 0.02 var(--Hn)/.07)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:72px;gap:20px}
+.nav-brand{display:flex;align-items:center;gap:12px;min-height:44px;min-width:0}
+.nav-logo{display:flex;align-items:center;flex:none}
+.nav-logo img{height:26px;width:auto}
+.nav-name{font-family:var(--serif);font-size:1.2rem;line-height:1.1;color:var(--ink)}
+.nav-tick{font-family:var(--mono);font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;color:var(--text-mid);border:1px solid var(--line);border-radius:5px;padding:4px 8px}
+.nav-links{display:flex;align-items:center;gap:24px;list-style:none}
+.nav-links a:not(.btn){font-size:.86rem;font-weight:500;color:var(--text-mid);transition:color .2s var(--ease)}
+.nav-links a:not(.btn):hover{color:var(--accent-ink)}
+.nav-links a.active{color:var(--ink);text-decoration:underline;text-underline-offset:7px;text-decoration-color:var(--accent);text-decoration-thickness:2px}
+.nav-burger{display:none;flex-direction:column;gap:5px;width:44px;height:44px;align-items:center;justify-content:center;background:none;border:none}
+.nav-burger span{width:22px;height:2px;background:var(--ink);border-radius:2px;transition:transform .25s var(--ease),opacity .2s}
+.nav-burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav-burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.nav-burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+/* bands: FLAT FILLS, the floor only; page/surface.css must override them (verify FAILs flat pages) */
+main{display:block;overflow-x:clip}   /* a translated reveal or wide motif can never widen the page */
+main>section{padding:clamp(56px,8vw,104px) 0}
+.sec-white{background:var(--paper)} .sec-tint{background:var(--tint)}
+.sec-dark{background:var(--deep);color:oklch(0.9 0.008 var(--Hn))}
+.sec-dark h1,.sec-dark h2,.sec-dark h3{color:#fff} .sec-dark .eyebrow{color:var(--accent-lt)} .sec-dark .eyebrow::before{background:var(--accent)}
+.sec-dark .lead{color:oklch(0.86 0.01 var(--Hn))}
+.sec-head{max-width:660px;margin-bottom:clamp(36px,5vw,56px)} .sec-head p{margin-top:14px}
+/* data sits on its own plate: table.fin cells are transparent, never paint a band behind figures */
+.table-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table.fin{width:100%;border-collapse:collapse;min-width:540px;font-size:.92rem}
+table.fin caption{text-align:left;font-family:var(--mono);font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;color:var(--text-mid);padding:14px 20px;border-bottom:1px solid var(--line);background:var(--card)}
+table.fin th,table.fin td{text-align:left;padding:14px 20px;border-bottom:1px solid var(--line)}
+table.fin tbody tr:last-child td{border-bottom:none}
+table.fin td.num{font-family:var(--mono);text-align:right;color:var(--ink);font-weight:500}
+table.fin thead th{font-weight:700;color:var(--ink);background:var(--card)}
+footer{background:var(--deep);color:oklch(0.76 0.008 var(--Hn));padding:56px 0 28px}
+.fls{padding:32px 0 0;font-size:.78rem;line-height:1.7;color:oklch(0.68 0.008 var(--Hn));max-width:98ch} .fls b{color:oklch(0.85 0.01 var(--Hn))}
+.fls a{color:inherit;text-decoration:underline} .fls+.fls{padding-top:14px}
+.market-note{padding-top:18px;margin-top:18px;border-top:1px solid var(--line-d);font-size:.72rem;line-height:1.7;color:oklch(0.68 0.008 var(--Hn))}
+/* reveal: hidden only once motion.js has set html.js, so no-JS and JS failure show everything.
+   Direction variants set --reveal-from (components/motion-extra.css); stagger with style="--d:.08s". */
+.reveal{transition:opacity .65s var(--ease),transform .65s var(--ease);transition-delay:var(--d,0s)}
+.js .reveal:not(.in){opacity:0;transform:var(--reveal-from,translateY(20px))}
+/* motif pause: motion.js toggles .paused on #hero-motif off-screen, in a hidden tab, or via [data-motif-toggle] */
+.paused,.paused::before,.paused::after,.paused *,.paused *::before,.paused *::after{animation-play-state:paused!important}
+@media (max-width:900px){
+  .nav-burger{display:flex}
+  .nav-links{position:absolute;top:72px;left:0;right:0;flex-direction:column;align-items:flex-start;gap:2px;background:var(--paper);border-bottom:1px solid var(--line);padding:12px 22px 20px;opacity:0;transform:translateY(-10px);visibility:hidden;pointer-events:none;transition:opacity .28s var(--ease),transform .28s var(--ease),visibility .28s;box-shadow:0 16px 30px oklch(0.3 0.02 var(--Hn)/.08)}
+  .nav-links.open{opacity:1;transform:none;visibility:visible;pointer-events:auto}
+  .nav-links li{width:100%} .nav-links a:not(.btn){display:block;padding:12px 0} .nav-links .btn{margin-top:10px;display:inline-flex}
+}
+@media (max-width:768px){ .footer-links a,.contact-col a{min-height:44px;display:flex;align-items:center} }   /* 44px tap targets; (0,1,1) so layer.css can restyle */
+@media (prefers-reduced-motion:reduce){
+  *{scroll-behavior:auto!important}
+  .reveal{transition:none} .js .reveal:not(.in){opacity:1;transform:none}
+  .btn:hover{transform:none} [class*="motif"]{animation:none!important} [data-motif-toggle]{display:none}
+}
+/* print (D12): decoration off, every reveal shown, dark bands re-inked dark-on-white (backgrounds may not print).
+   A custom dark band must carry .sec-dark so this, its focus ring and its heading colour all apply. */
+@media print{
+  *,*::before,*::after{background-image:none!important;box-shadow:none!important;text-shadow:none!important;animation:none!important;transition:none!important}
+  .site-nav{position:static} .nav-burger,.skip-link,[data-motif-toggle]{display:none!important}
+  .js .reveal:not(.in){opacity:1!important;transform:none!important}
+  .sec-dark,.sec-dark *,.hero,.hero *,.snapshot,.snapshot *,footer,footer *{background-color:transparent!important;color:#111!important;border-color:#bbb!important}
+  .sec-white,.sec-tint,.sec-dark,footer{background-color:#fff!important;border-top:1px solid #bbb}
+  .btn{background:transparent!important;color:#111!important;border-color:#111!important}
+  .table-scroll{overflow:visible;background:#fff!important}
+  main>section{padding:28px 0}
+}
+/* forced colors: the UA repaints every band to Canvas, so bands get a system seam instead */
+@media (forced-colors:active){
+  .sec-white,.sec-tint,.sec-dark,footer{background-image:none;border-top:1px solid CanvasText}
+  .btn{border-color:ButtonText}
+  .nav-burger span{forced-color-adjust:none;background:CanvasText}
+  .table-scroll{border-color:CanvasText}
+}
+/* mc:nav (computed: the listing chip stops fitting beside logo + burger) */
+@media (max-width:347px){.nav-tick{display:none}}
+/* mc:layer */
+/* ===== Enlivex visible layer: full-bleed-split, Urbanist / Manrope / Azeret Mono, committed #0248f7 ===== */
+:root{ --display: var(--serif); --seam-gap: clamp(40px,4.4vw,64px); --band-pad: clamp(64px,6.6vw,96px); }
+body{font-size:16.5px}
+h1,h2,h3{font-weight:600;letter-spacing:-.022em}
+h1{font-size:clamp(2.6rem,5.6vw,4.6rem);line-height:.98;font-weight:700;letter-spacing:-.035em}
+h2{font-size:clamp(1.8rem,3.3vw,2.65rem);line-height:1.04}
+.site-nav .brand img{height:30px;width:auto}
+.concept-note{background:var(--tint);color:var(--accent-ink-d)}
+sup.fn{font-size:.62em;line-height:0;vertical-align:super;margin-left:1px}
+sup.fn a{color:var(--accent-ink);font-family:var(--mono);font-weight:500;padding:0 1px}
+sup.fn + sup.fn::before{content:",";color:var(--text-mid)}
+sup.fn a:hover{text-decoration:underline}
+
+/* ---- split system (E10 + the one-seam fix) ---- */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:0}
+.split.flip > .half:first-child{order:2}
+.half{position:relative;padding:var(--band-pad) clamp(22px,5vw,72px);display:flex;flex-direction:column;justify-content:center;min-width:0}
+.half-in{width:100%;position:relative;z-index:1}
+.half p + p{margin-top:16px}
+.half h2{margin-bottom:18px}
+.half.field{background-color:var(--accent);color:#fff}
+.half.field .eyebrow{color:#fff} .half.field .eyebrow::before{background:#fff}
+.half.field :focus-visible{outline-color:#fff}
+.half.field sup.fn a{color:#fff}
+.half.art{margin:0;padding:clamp(32px,4vw,56px);background:var(--card);align-items:center;overflow:clip}
+.half.art img{width:auto;max-width:100%;height:auto;max-height:min(560px,70vh);object-fit:contain;position:relative;z-index:1}
+.half.art figcaption{position:absolute;left:22px;bottom:16px;font-family:var(--mono);font-size:.64rem;letter-spacing:.03em;color:var(--text-mid);z-index:1}
+
+/* ---- hero ---- */
+.hero .half:first-child{background:transparent}
+.hero .lead{margin-top:22px;color:var(--text)}
+.proofs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:34px 0 30px;border-top:1px solid var(--tint-2)}
+.proofs > div{padding:18px 18px 0 0}
+.proofs > div + div{padding-left:18px;box-shadow:inset 1px 0 0 var(--tint-2)}
+.proofs dt{font-family:var(--display);font-weight:700;font-size:clamp(1.7rem,2.6vw,2.25rem);line-height:1;color:var(--accent-ink);letter-spacing:-.03em}
+.proofs dt span{font-size:.5em;font-weight:600;color:var(--text-mid);letter-spacing:0}
+.proofs dd{font-size:.8rem;line-height:1.45;color:var(--text-mid);margin-top:8px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.sig{margin:0;padding:clamp(28px,4vw,56px);align-items:center;overflow:clip}
+.sig::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 55% at 62% 48%,oklch(0.66 0.2 263.5/.55),transparent 70%),radial-gradient(40% 40% at 12% 90%,oklch(0.36 0.2 263.5/.6),transparent 70%);pointer-events:none}
+.sig-svg{width:100%;max-width:560px;height:auto;position:relative;z-index:1;overflow:visible}
+.sig-key{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:center;margin-top:18px;font-family:var(--mono);font-size:.7rem;letter-spacing:.02em;color:#fff}
+.sig-key span{display:inline-flex;align-items:center;gap:8px}
+.sig-key i{width:12px;height:12px;border-radius:50%;display:inline-block}
+.k-cell{background:#dfe8ff;box-shadow:0 0 0 2px #fff}
+.k-ptd{background:#fff;box-shadow:0 0 0 2px #0b2fa8,0 0 0 3px #fff}
+.k-mac{background:radial-gradient(circle at 40% 35%,#fff,#8fb0ff)}
+/* signature motion: the BASE state is the finished frame (cell docked, spikes retracted, heat gone) */
+.motif-spikes{transform-box:view-box;transform-origin:318px 292px;transform:scale(.74)}
+.motif-heat{opacity:0}
+.motif-pulse{opacity:0;transform-box:fill-box;transform-origin:center}
+.motif-orbit{transform-box:view-box;transform-origin:318px 292px}
+@media (prefers-reduced-motion:no-preference){
+  .motif-spikes{animation:spk 10s var(--ease) infinite}
+  .motif-heat{animation:heat 10s linear infinite}
+  .motif-cell{animation:dock 10s var(--ease) infinite}
+  .motif-pulse{animation:pulse 10s ease-out infinite}
+  .motif-orbit{animation:orb 90s linear infinite}
+}
+@keyframes spk{0%{transform:scale(.74)}12%,42%{transform:scale(1)}72%,100%{transform:scale(.74)}}
+@keyframes heat{0%{opacity:0}12%,42%{opacity:.5}72%,100%{opacity:0}}
+@keyframes dock{0%{transform:translate(-190px,-150px);opacity:0}14%{opacity:1}36%,92%{transform:none;opacity:1}100%{transform:none;opacity:0}}
+@keyframes pulse{0%,36%{opacity:0;transform:scale(.8)}42%{opacity:.95;transform:scale(1)}58%,100%{opacity:0;transform:scale(1.6)}}
+@keyframes orb{to{transform:rotate(360deg)}}
+#hero-motif.paused [class*="motif"]{animation-play-state:paused}
+
+/* ---- need ---- */
+.bignum{font-family:var(--display);font-weight:700;font-size:clamp(3.4rem,7vw,5.4rem);line-height:.95;letter-spacing:-.04em;color:var(--accent-ink);margin:8px 0 18px}
+.bignum span{display:block;font-family:var(--sans);font-weight:500;font-size:1.02rem;line-height:1.5;letter-spacing:0;color:var(--text);margin-top:12px;max-width:44ch}
+.need .half.art{background:var(--card)}
+
+/* ---- allocetra ---- */
+.art-cell{gap:18px;justify-content:center}
+.art-cell img{max-height:360px}
+.art-cell img.moa{max-height:150px;opacity:.95}
+.steps{list-style:none;counter-reset:s;margin:22px 0 4px;display:grid;gap:12px}
+.steps li{counter-increment:s;position:relative;padding:0 0 12px 48px;border-bottom:1px solid var(--line);font-size:.95rem}
+.steps li:last-child{border-bottom:none}
+.steps li::before{content:"0" counter(s);position:absolute;left:0;top:1px;font-family:var(--mono);font-size:.78rem;font-weight:500;color:#fff;background:var(--accent-ink);border-radius:50%;width:32px;height:32px;display:grid;place-items:center}
+.steps b{color:var(--ink)}
+.note{font-size:.9rem;color:var(--text-mid);margin-top:16px}
+
+/* ---- evidence (dark) ---- */
+.evidence{padding-block:var(--band-pad)}
+.ev-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(36px,5vw,72px);align-items:center}
+.ev-copy p{color:oklch(0.88 0.02 263.5)}
+.ticks{list-style:none;margin-top:22px;display:grid;gap:12px}
+.ticks li{position:relative;padding-left:26px;color:oklch(0.86 0.02 263.5);font-size:.95rem}
+.ticks li::before{content:"";position:absolute;left:0;top:.55em;width:12px;height:12px;border-radius:50%;border:2px solid var(--accent-lt)}
+.evidence sup.fn a{color:var(--accent-lt)}
+.ev-chart{margin:0}
+.chart-h{font-family:var(--mono);font-size:.74rem;letter-spacing:.03em;line-height:1.5;color:oklch(0.86 0.03 263.5);margin-bottom:22px}
+.bars{display:grid;gap:18px}
+.bar-row{display:grid;grid-template-columns:96px minmax(0,1fr) 92px;align-items:center;gap:14px}
+.bar-l{font-weight:600;color:#fff;font-size:.95rem}
+.bar-t{height:44px;background:oklch(1 0 0/.06);border-radius:6px;overflow:hidden;box-shadow:inset 0 0 0 1px oklch(1 0 0/.1)}
+.bar-f{display:block;height:100%;width:var(--w);background:linear-gradient(90deg,var(--accent),oklch(0.62 0.21 263.5));border-radius:6px;transform-origin:left}
+.pl .bar-f{background:linear-gradient(90deg,oklch(0.55 0.04 263.5),oklch(0.66 0.04 263.5))}
+.bar-v{font-family:var(--display);font-weight:700;font-size:2rem;color:#fff;letter-spacing:-.03em;text-align:right}
+.pl .bar-v{color:oklch(0.82 0.03 263.5)}
+.bar-axis{display:flex;justify-content:space-between;margin:0 106px 0 110px;font-family:var(--mono);font-size:.64rem;color:oklch(0.78 0.03 263.5)}
+@media (prefers-reduced-motion:no-preference){ .ev-chart.in .motif-bar{animation:grow 1.2s var(--ease)} }
+@keyframes grow{from{transform:scaleX(0)}to{transform:none}}
+.chart-foot{font-size:.84rem;color:oklch(0.84 0.02 263.5);margin:16px 0 26px}
+table.womac{min-width:520px}
+table.womac td.num small{display:block;font-size:.7rem;color:var(--text-mid);font-weight:400}
+table.womac th[scope=row]{color:var(--ink);font-weight:600}
+
+/* ---- path ---- */
+.miles{list-style:none;margin-top:24px;padding-left:0;background:linear-gradient(var(--tint-2),var(--tint-2)) 0 0/2px 100% no-repeat}
+.miles li{position:relative;padding:0 0 14px 26px;font-size:.93rem;color:var(--text)}
+.miles li::before{content:"";position:absolute;left:-7px;top:.42em;width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px var(--tint)}
+.miles time{display:block;font-family:var(--mono);font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-ink);margin-bottom:2px}
+.miles li.next::before{background:var(--tint);box-shadow:0 0 0 2px var(--accent-ink),0 0 0 5px var(--tint)}
+.miles li.next{font-weight:700;color:var(--ink);padding-bottom:0}
+.path .half.art{background:var(--card)}
+
+/* ---- treasury ---- */
+.treasury{background:var(--deep-2)}
+.tr-field{overflow:clip}
+.tr-word{font-family:var(--display);font-weight:800;font-size:clamp(5rem,13vw,10rem);line-height:.86;letter-spacing:-.05em;color:#fff}
+.tr-sub{font-family:var(--mono);font-size:.78rem;letter-spacing:.04em;margin:18px 0 28px;color:#fff;max-width:34ch}
+.btn-light{background:#fff;color:var(--accent-ink-d)} .btn-light:hover{background:var(--tint)}
+.tr-copy{background:var(--deep-2);color:oklch(0.88 0.02 263.5)}
+.tr-copy h2{color:#fff} .tr-copy .eyebrow{color:var(--accent-lt)} .tr-copy .eyebrow::before{background:var(--accent-lt)}
+.tr-copy sup.fn a{color:var(--accent-lt)}
+.tr-copy :focus-visible{outline-color:var(--accent-lt)}
+
+/* ---- company ---- */
+.people{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:24px}
+.people li{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:12px;align-items:center;padding:14px;border:1px solid var(--tint-2);border-radius:10px;background:var(--card)}
+.people .ini{grid-row:span 2;width:44px;height:44px;border-radius:50%;background:var(--accent-ink);color:#fff;display:grid;place-items:center;font-family:var(--mono);font-size:.78rem;font-weight:500}
+.people b{color:var(--ink);font-size:.9rem;line-height:1.25}
+.people li span:not(.ini){font-size:.76rem;color:var(--text-mid);line-height:1.3}
+.cap-field{background-color:var(--accent-ink-d)}
+.cap-big{font-family:var(--display);font-weight:700;font-size:clamp(3.6rem,7.4vw,5.8rem);line-height:.92;letter-spacing:-.04em;color:#fff;margin:6px 0 24px}
+.cap-big span{display:block;font-family:var(--sans);font-weight:500;font-size:1rem;line-height:1.5;letter-spacing:0;margin-top:12px;max-width:40ch;color:oklch(0.95 0.02 263.5)}
+.cap-list{list-style:none;display:grid;gap:0;border-top:1px solid oklch(1 0 0/.22)}
+.cap-list li{padding:12px 0;border-bottom:1px solid oklch(1 0 0/.22);font-size:.9rem;line-height:1.5;color:oklch(0.96 0.015 263.5)}
+
+/* ---- investors ---- */
+.inv-ctas{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 28px}
+.contact h3{font-size:1.05rem;margin-bottom:6px}
+.contact p{font-size:.9rem;color:var(--text-mid)}
+.contact a{color:var(--accent-ink);text-decoration:underline;text-underline-offset:3px;display:inline-flex;align-items:center;min-height:44px}
+.news-half{background:var(--card)}
+.news-h{font-family:var(--mono);font-size:.74rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-ink);margin-bottom:8px}
+.news{list-style:none}
+.news li{padding:16px 0;border-bottom:1px solid var(--line)}
+.news time{display:block;font-family:var(--mono);font-size:.68rem;letter-spacing:.05em;color:var(--text-mid);margin-bottom:4px}
+.news a{font-family:var(--display);font-weight:600;font-size:1.04rem;line-height:1.3;color:var(--ink);transition:color .2s var(--ease)}
+.news a:hover{color:var(--accent-ink)}
+.all-news{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;font-weight:600;color:var(--accent-ink)}
+
+/* ---- footer ---- */
+.foot-top{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;padding-bottom:24px;border-bottom:1px solid var(--line-d)}
+.foot-logo{height:30px;width:auto}
+.foot-tag{font-family:var(--display);font-weight:600;color:#fff;margin-right:auto}
+.footer-links{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:.84rem}
+.footer-links a{color:oklch(0.86 0.03 263.5);text-decoration:underline;text-underline-offset:3px}
+.sources-wrap{padding-top:26px}
+.sources-h{font:500 .72rem/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent-lt);margin:0 0 10px}
+.sources{padding-left:22px;font-size:.78rem;line-height:1.6;color:oklch(0.76 0.02 263.5);max-width:110ch}
+.sources li{margin-bottom:6px}
+.sources a{color:oklch(0.86 0.06 263.5);text-decoration:underline;text-underline-offset:3px}
+.sources li:target{background:oklch(1 0 0/.06);outline:1px solid var(--accent-lt)}
+.sources,.fls,.market-note{max-width:860px}
+
+/* ---- one seam, two text edges (desktop) ---- */
+@media (min-width:901px){
+  .split:not(.flip) > .half:first-child:not(.art):not(.sig),.split.flip > .half:last-child:not(.art):not(.sig){padding-left:max(22px, calc(100% - var(--wrap)/2));padding-right:var(--seam-gap)}
+  .split:not(.flip) > .half:last-child:not(.art):not(.sig),.split.flip > .half:first-child:not(.art):not(.sig){padding-left:var(--seam-gap);padding-right:max(22px, calc(100% - var(--wrap)/2))}
+  .hero > .half:first-child{padding-block:calc(var(--band-pad) + 8px)}
+}
+@media (min-width:901px) and (max-width:1180px){
+  .proofs{grid-template-columns:minmax(0,1fr)}
+  .proofs > div + div{padding-left:0;box-shadow:none;border-top:1px solid var(--tint-2)}
+  .proofs > div{padding:14px 0 0}
+}
+
+/* ---- mobile ---- */
+@media (max-width:900px){
+  .split{grid-template-columns:minmax(0,1fr)}
+  .split.flip > .half:first-child{order:0}
+  .half{padding:56px 22px}
+  .hero .sig{order:-1;padding:28px 22px 22px}
+  .sig-svg{max-width:340px}
+  .half.art{padding:36px 22px 48px}
+  .half.art img{max-height:320px}
+  .art-cell img{max-height:260px}
+  .art-cell img.moa{max-height:110px}
+  .ev-grid{grid-template-columns:minmax(0,1fr)}
+  .bar-row{grid-template-columns:78px minmax(0,1fr) 70px;gap:10px}
+  .bar-v{font-size:1.5rem}
+  .bar-axis{margin:0 80px 0 88px}
+  .tr-field{padding-block:48px}
+  .people{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:560px){
+  .proofs{grid-template-columns:minmax(0,1fr)}
+  .proofs > div + div{padding-left:0;box-shadow:none;border-top:1px solid var(--tint-2)}
+  .proofs > div{padding:14px 0 0}
+  .ctas .btn,.inv-ctas .btn{width:100%;justify-content:center}
+}
+@media print{
+  .half.field,.tr-copy,.treasury,.cap-field,.sig{background:#fff!important;color:#000!important}
+  .half.field *,.tr-copy *,.cap-field *,.tr-word{color:#000!important}
+}
+
+/* ---- responsive-pass fixes (2026-12-11) ---- */
+.ev-copy h2{margin-bottom:18px}
+table.womac thead th.num{text-align:right}
+.art-mob{justify-content:center;gap:8px}
+.art-mob .mob-fig{margin:0;width:100%;display:flex;flex-direction:column;align-items:center}
+.art-mob .mob-fig img{width:min(100%,560px);max-height:none;height:auto}
+.art-mob .mob-fig figcaption{position:static;margin-top:10px}
+.news li{padding:12px 0}
+.news a{font-size:.98rem}
+.investors .half:first-child{justify-content:center}
+.path .miles{margin-top:30px}
+@media(min-width:901px){
+  .path .miles{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(3,auto);column-gap:28px;background:none}
+  .path .miles li{background:linear-gradient(var(--tint-2),var(--tint-2)) 0 0/2px 100% no-repeat}
+  .path .miles li.next{padding-bottom:14px}
+}
+.contact{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 28px;margin-top:30px;padding-top:22px;background:linear-gradient(var(--tint-2),var(--tint-2)) 0 0/100% 1px no-repeat}
+.contact p{line-height:1.6}
+.contact a{min-height:0;display:inline}
+@media(max-width:900px){.contact a{display:inline-flex;min-height:44px}}
+/* mc:surface */
+/* ===== Surface system (ir-build.md 5a). Derived from the signature: the PtdSer "eat me" dot.
+   Light stock carries the dot as a lattice; tint stock carries it BLIND (white); dark bands print it in negative.
+   Layer order on light stock: washes FIRST (on top), ink LAST (under). Do not reorder to fix the order. ===== */
+:root{
+  --sheet-edge: oklch(0.40 0.212 263.5 / 0.22);
+  --blind:      oklch(1 0 0 / 0.55);
+  --blind-k:    oklch(1 0 0 / 0.9);
+  --sheet-neg:  oklch(0.98 0.009 263.5 / 0.06);
+  --dot-ink:    oklch(0.46 0.244 263.5 / 0.07);   /* printed dot on paper: 1.5px, measured cost 0 at glyph positions (dots sit on a 24px grid, sub-pixel coverage) */
+}
+/* paper: head wash on top, dot lattice under, trim hairlines at the band edges (gutter only, x < 12px) */
+.sec-white{
+  background-color:var(--paper);
+  background-image:
+    linear-gradient(to bottom, var(--tint) 0, oklch(0.99 0.004 263.5 / 0) 260px),
+    linear-gradient(var(--sheet-edge), var(--sheet-edge)),
+    linear-gradient(var(--sheet-edge), var(--sheet-edge)),
+    radial-gradient(circle at 12px 12px, var(--dot-ink) 1.4px, transparent 1.6px);
+  background-size:100% 100%, 1px 100%, 1px 100%, 24px 24px;
+  background-position:0 0, 11px 0, calc(100% - 11px) 0, calc(50% + 12px) 0;
+  background-repeat:no-repeat, no-repeat, no-repeat, repeat;
+}
+/* tint: BLIND WHITE lattice (raises contrast, never lowers it) + white major rule every 96px */
+.sec-tint{
+  background-color:var(--tint);
+  background-image:
+    radial-gradient(circle at 12px 12px, var(--blind-k) 1.6px, transparent 1.9px),
+    linear-gradient(to bottom, var(--blind) 1px, transparent 1px);
+  background-size:24px 24px, 100% 96px;
+  background-position:calc(50% + 12px) 0, 0 0;
+}
+/* dark: the same lattice in negative, a brand glow at the head, deepening toward the foot */
+.sec-dark{
+  background-color:var(--deep);
+  background-image:
+    radial-gradient(70% 60% at 85% 0%, oklch(0.5 0.2 263.5 / 0.35), transparent 70%),
+    linear-gradient(to bottom, transparent 55%, oklch(0.18 0.048 263.5 / 0.7)),
+    radial-gradient(circle at 12px 12px, var(--sheet-neg) 1.4px, transparent 1.7px);
+  background-size:100% 100%, 100% 100%, 24px 24px;
+}
+/* hero copy half: paper with its own head wash (the hero is not a .sec-* band) */
+.hero{background-color:var(--paper);background-image:linear-gradient(160deg, var(--tint) 0, oklch(0.99 0.004 263.5 / 0) 46%)}
+/* treasury copy half: negative lattice on the gravest dark stock */
+.tr-copy{background-image:radial-gradient(circle at 12px 12px, var(--sheet-neg) 1.4px, transparent 1.7px), linear-gradient(to bottom, oklch(0.25 0.06 263.5 / .6), transparent 60%);background-size:24px 24px, 100% 100%}
+/* brand fields: a slow light falloff so a flat fill reads as a lit surface */
+.tr-field,.cap-field{background-image:radial-gradient(90% 70% at 20% 15%, oklch(1 0 0 / .12), transparent 60%), linear-gradient(to top, oklch(0.2 0.1 263.5 / .28), transparent 70%)}
+/* art plates: a soft tint pool behind the company illustrations */
+.half.art{background-image:radial-gradient(55% 50% at 50% 50%, var(--tint) 0, oklch(0.996 0.001 263.5 / 0) 100%)}
+.table-scroll{background:var(--card)}
+@media print{ .sec-white,.sec-tint,.sec-dark,.hero,.tr-copy,.tr-field,.cap-field,.half.art{background-image:none} }
+@media (forced-colors:active){ /* background-image is dropped; bands fall back to their flat background-color, text uses system colours */ .half.field,.tr-copy{forced-color-adjust:auto} }
+/* phone: the 11px trim hairlines fall inside the 22px gutter and read as a frame; drop them */
+@media(max-width:900px){.sec-white{background-size:100% 100%,0 0,0 0,24px 24px}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="concept-note">Independent design concept. Not affiliated with Enlivex Ltd. Official investor relations: <a href="https://investors.enlivex.com/" target="_blank" rel="noopener">investors.enlivex.com</a></div>
+
+<header class="site-nav">
+  <div class="wrap nav-inner">
+    <a class="nav-brand" href="#hero"><span class="nav-logo"><img src="img/logo.svg" alt="Enlivex" width="150" height="37"></span><span class="nav-tick">Nasdaq: ENLV</span></a>
+    <nav aria-label="Primary">
+      <button class="nav-burger" id="nav-burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#need">Knee OA</a></li>
+        <li><a href="#allocetra">Allocetra</a></li>
+        <li><a href="#evidence">Clinical data</a></li>
+        <li><a href="#path">Phase IIb</a></li>
+        <li><a href="#treasury">Treasury</a></li>
+        <li><a href="#investors">Investors</a></li>
+        <li><a href="https://investors.enlivex.com/sec-filings/?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=enlivex-ir-2026-12&amp;utm_content=nav" target="_blank" rel="noopener">SEC filings</a></li>
+        <li><a class="btn btn-primary" href="https://investors.enlivex.com/wp-content/uploads/2026/06/Enlivex_Investor_Deck_June24-2026.pdf?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=enlivex-ir-2026-12&amp;utm_content=nav" target="_blank" rel="noopener">Presentation <span class="arw" aria-hidden="true">-&gt;</span></a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+<section id="hero" class="split hero" aria-labelledby="hero-h">
+  <div class="half"><div class="half-in">
+    <span class="eyebrow">Nasdaq: ENLV &middot; Allocetra&trade; &middot; Knee osteoarthritis</span>
+    <h1 id="hero-h">The Quality Longevity Company</h1>
+    <p class="lead">Enlivex is advancing Allocetra&trade;, an off-the-shelf cell therapy designed to reprogram macrophages, in age-related knee osteoarthritis. Its Phase IIb trial is fully enrolled, with six-month topline data expected by the end of the second quarter of 2027.<sup class="fn"><a href="#fn-1" id="fr-1">1</a></sup><sup class="fn"><a href="#fn-4" id="fr-4">4</a></sup></p>
+    <dl class="proofs">
+      <div><dt>79.2%<span> vs 47.6%</span></dt><dd>responders at 12 months, Allocetra&trade; vs placebo, patients aged 64+ (p=0.027)<sup class="fn"><a href="#fn-2" id="fr-2">2</a></sup></dd></div>
+      <div><dt>RMAT</dt><dd>FDA Regenerative Medicine Advanced Therapy designation, July 2026<sup class="fn"><a href="#fn-3" id="fr-3">3</a></sup></dd></div>
+      <div><dt>181</dt><dd>patients randomized; Phase IIb enrollment completed December 2026<sup class="fn"><a href="#fn-4" id="fr-4b">4</a></sup></dd></div>
+    </dl>
+    <div class="ctas">
+      <a class="btn btn-primary" href="https://investors.enlivex.com/wp-content/uploads/2026/06/Enlivex_Investor_Deck_June24-2026.pdf?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=enlivex-ir-2026-12&amp;utm_content=hero" target="_blank" rel="noopener">View Investor Presentation <span class="arw" aria-hidden="true">&rarr;</span></a>
+      <a class="btn btn-ghost" href="#evidence">See the 12-month data</a>
+    </div>
+  </div></div>
+  <figure class="half field sig" aria-labelledby="sig-cap">
+    <svg id="hero-motif" class="sig-svg" viewBox="0 0 560 520" role="img" aria-labelledby="sig-t">
+      <title id="sig-t">Drawing: an Allocetra cell presents its PtdSer "eat me" signal to an overactive macrophage, which settles into its homeostatic state</title>
+      <defs>
+        <radialGradient id="g-mac" cx="42%" cy="38%" r="70%"><stop offset="0" stop-color="#ffffff"/><stop offset=".62" stop-color="#cfdcff"/><stop offset="1" stop-color="#8fb0ff"/></radialGradient>
+        <radialGradient id="g-cell" cx="38%" cy="34%" r="70%"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#bcd0ff"/></radialGradient>
+      </defs>
+      <g class="orbit motif-orbit" aria-hidden="true">
+        <circle cx="318" cy="292" r="214" fill="none" stroke="#ffffff" stroke-opacity=".16" stroke-dasharray="2 10"/>
+        <circle cx="318" cy="292" r="176" fill="none" stroke="#ffffff" stroke-opacity=".1"/>
+      </g>
+      <g class="spikes motif-spikes" aria-hidden="true">
+        <g stroke="#dfe7ff" stroke-width="9" stroke-linecap="round">
+          <line x1="318" y1="292" x2="318" y2="128"/><line x1="318" y1="292" x2="408" y2="150"/><line x1="318" y1="292" x2="468" y2="214"/><line x1="318" y1="292" x2="484" y2="312"/><line x1="318" y1="292" x2="452" y2="410"/><line x1="318" y1="292" x2="366" y2="452"/><line x1="318" y1="292" x2="262" y2="454"/><line x1="318" y1="292" x2="170" y2="390"/><line x1="318" y1="292" x2="158" y2="270"/>
+        </g>
+        <g fill="#ffffff">
+          <circle cx="318" cy="128" r="11"/><circle cx="408" cy="150" r="11"/><circle cx="468" cy="214" r="11"/><circle cx="484" cy="312" r="11"/><circle cx="452" cy="410" r="11"/><circle cx="366" cy="452" r="11"/><circle cx="262" cy="454" r="11"/><circle cx="170" cy="390" r="11"/><circle cx="158" cy="270" r="11"/>
+        </g>
+      </g>
+      <circle cx="318" cy="292" r="132" fill="url(#g-mac)"/>
+      <circle class="heat motif-heat" cx="318" cy="292" r="132" fill="#0b2fa8"/>
+      <circle cx="334" cy="306" r="44" fill="#0248f7" fill-opacity=".22"/>
+      <g class="cell motif-cell">
+        <circle class="pulse motif-pulse" cx="196" cy="178" r="54" fill="none" stroke="#ffffff" stroke-width="2"/>
+        <circle cx="196" cy="178" r="40" fill="url(#g-cell)" stroke="#ffffff" stroke-width="2"/>
+        <text x="196" y="190" text-anchor="middle" font-family="Urbanist, sans-serif" font-size="34" font-weight="700" fill="#0248f7">A</text>
+        <g fill="#ffffff" stroke="#0b2fa8" stroke-width="2.5" class="ptdser">
+          <circle cx="234" cy="196" r="6"/><circle cx="224" cy="214" r="6"/><circle cx="208" cy="222" r="6"/><circle cx="236" cy="176" r="5"/>
+        </g>
+      </g>
+    </svg>
+    <figcaption id="sig-cap" class="sig-key">
+      <span><i class="k-cell" aria-hidden="true"></i>Allocetra&trade; cell</span>
+      <span><i class="k-ptd" aria-hidden="true"></i>PtdSer &ldquo;eat me&rdquo; signal</span>
+      <span><i class="k-mac" aria-hidden="true"></i>Macrophage, restored to homeostasis</span>
+    </figcaption>
+  </figure>
+</section>
+
+<section id="need" class="split flip need sec-tint" aria-labelledby="need-h">
+  <div class="half"><div class="half-in">
+    <span class="eyebrow reveal">The need</span>
+    <h2 id="need-h" class="reveal" style="--d:.06s">Knee osteoarthritis has no approved disease-modifying therapy</h2>
+    <p class="bignum reveal" style="--d:.1s">32M+<span>Americans live with osteoarthritis today, projected to reach about 78 million by 2040.<sup class="fn"><a href="#fn-3" id="fr-3b">3</a></sup></span></p>
+    <p class="reveal" style="--d:.14s">Knee osteoarthritis is the most prevalent form, and the burden rises sharply with age: by age 60 it affects roughly 30% of the population. Treatment is largely limited to pain relief, intra-articular steroids or surgery.<sup class="fn"><a href="#fn-5" id="fr-5">5</a></sup></p>
+    <p class="reveal" style="--d:.18s">Many older patients eventually undergo knee replacement, with more than 700,000 procedures performed each year in the United States alone, the vast majority due to knee osteoarthritis.<sup class="fn"><a href="#fn-4" id="fr-4c">4</a></sup> Enlivex is developing Allocetra&trade; for this group: patients aged 64 and older with moderate-to-severe symptomatic primary knee osteoarthritis.</p>
+  </div></div>
+  <figure class="half art art-knee">
+    <img src="img/knee-joint.webp" width="354" height="455" loading="lazy" alt="Company illustration of a knee joint, with the inflamed cartilage space between the femur and tibia highlighted">
+    <figcaption>Company illustration, allocetra.enlivex.com</figcaption>
+  </figure>
+</section>
+
+<section id="allocetra" class="split allocetra sec-white" aria-labelledby="al-h">
+  <figure class="half art art-cell">
+    <img src="img/allocetra-cell.webp" width="468" height="496" loading="lazy" alt="Company illustration of an Allocetra apoptotic cell displaying PtdSer on its surface">
+    <img class="moa" src="img/moa-02.svg" width="525" height="179" loading="lazy" alt="Company diagram: Allocetra cells are injected, engulfed by an overactive macrophage, and the macrophage returns to its homeostatic state">
+    <figcaption>Company illustrations, allocetra.enlivex.com</figcaption>
+  </figure>
+  <div class="half"><div class="half-in">
+    <span class="eyebrow reveal">Allocetra&trade;</span>
+    <h2 id="al-h" class="reveal" style="--d:.06s">An off-the-shelf cell therapy designed to restore macrophage homeostasis</h2>
+    <p class="reveal" style="--d:.1s">Macrophages orchestrate inflammation and its resolution. Allocetra&trade; is made from mononuclear cells collected from healthy donors and induced to a stable apoptotic state, so they display phosphatidylserine (PtdSer), the &ldquo;eat me&rdquo; signal of naturally dying cells. Engulfing them reprograms overactive macrophages back toward balance.<sup class="fn"><a href="#fn-6" id="fr-6">6</a></sup></p>
+    <ol class="steps reveal" style="--d:.14s">
+      <li><b>Inflamed joint.</b> A patient has systemic or joint inflammation driven by overactive macrophages.</li>
+      <li><b>Injection.</b> Allocetra&trade; cells are injected; in knee osteoarthritis, as three intra-articular injections.</li>
+      <li><b>Engulfment.</b> Macrophages engulf the Allocetra&trade; cells.</li>
+      <li><b>Homeostasis.</b> Macrophage homeostasis is restored.</li>
+    </ol>
+    <p class="reveal note" style="--d:.18s">Doses are formulated and cryogenically preserved, ready for clinical use without manipulation, dilution or mixing. The approach rests on work by scientific founder Prof. Dror Mevorach on how apoptotic cells signal to macrophages (PLOS One, 2015; Frontiers in Immunology, 2017).<sup class="fn"><a href="#fn-6" id="fr-6b">6</a></sup></p>
+  </div></div>
+</section>
+
+<section id="evidence" class="evidence sec-dark" aria-labelledby="ev-h">
+  <div class="wrap ev-grid">
+    <div class="ev-copy">
+      <span class="eyebrow reveal">Clinical evidence</span>
+      <h2 id="ev-h" class="reveal" style="--d:.06s">A durable response from a single treatment cycle</h2>
+      <p class="reveal" style="--d:.1s">In the randomized, double-blind, placebo-controlled Phase IIa stage of the Phase I/IIa trial (ENX-CL-05-001), 134 patients were randomized and treated. In patients aged 64 and older, one three-injection cycle of Allocetra&trade; produced a clinically meaningful response that held through one year.<sup class="fn"><a href="#fn-2" id="fr-2b">2</a></sup></p>
+      <ul class="ticks reveal" style="--d:.14s">
+        <li>No treatment-related serious adverse events through 12 months.</li>
+        <li>Patient age was the strongest predictor of response, with the effect increasing with age.</li>
+        <li>Presented at ACR Convergence 2026 on November 8, 2026 by Prof. Philip Conaghan, Director of the NIHR Leeds Biomedical Research Centre.<sup class="fn"><a href="#fn-7" id="fr-7">7</a></sup></li>
+      </ul>
+    </div>
+    <figure class="ev-chart reveal" style="--d:.1s">
+      <figcaption class="chart-h">Clinically meaningful responders at 12 months, patients aged 64+ (OMERACT-OARSI criteria)<sup class="fn"><a href="#fn-2" id="fr-2c">2</a></sup></figcaption>
+      <div class="bars" data-viz role="img" aria-label="Responders at 12 months: Allocetra 79.2 percent, placebo 47.6 percent, p equals 0.027">
+        <div class="bar-row"><span class="bar-l">Allocetra&trade;</span><span class="bar-t"><span class="bar-f motif-bar" style="--w:79.2%"></span></span><span class="bar-v">79.2%</span></div>
+        <div class="bar-row pl"><span class="bar-l">Placebo</span><span class="bar-t"><span class="bar-f motif-bar" style="--w:47.6%"></span></span><span class="bar-v">47.6%</span></div>
+        <div class="bar-axis" aria-hidden="true"><span>0</span><span>50%</span><span>100%</span></div>
+      </div>
+      <p class="chart-foot">p=0.027. The proportion of responders was 66% higher for Allocetra&trade; than for placebo.</p>
+      <div class="table-scroll">
+        <table class="fin womac">
+          <caption>WOMAC difference vs placebo, change from baseline (0 to 100 scale), aged 64+</caption>
+          <thead><tr><th scope="col">Measure</th><th scope="col" class="num">3 months</th><th scope="col" class="num">6 months</th><th scope="col" class="num">12 months</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Pain</th><td class="num">&minus;17.5 <small>p=0.004</small></td><td class="num">&minus;15.4 <small>p=0.012</small></td><td class="num">&minus;12.2 <small>p=0.113</small></td></tr>
+            <tr><th scope="row">Function</th><td class="num">&minus;19.3 <small>p=0.0008</small></td><td class="num">&minus;19.5 <small>p=0.0008</small></td><td class="num">&minus;13.1 <small>p=0.067</small></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<section id="path" class="split flip path sec-tint" aria-labelledby="path-h">
+  <div class="half"><div class="half-in">
+    <span class="eyebrow reveal">Phase IIb and the RMAT pathway</span>
+    <h2 id="path-h" class="reveal" style="--d:.06s">Fully enrolled, with topline data expected by the end of Q2 2027</h2>
+    <p class="reveal" style="--d:.1s">The global, randomized, double-blind, placebo-controlled Phase IIb trial (NCT07580716) evaluates three intra-articular injections of Allocetra&trade; in patients aged 64 and older, the population in which the FDA granted RMAT designation. Key endpoints are changes in knee pain and physical function versus placebo at three and six months.<sup class="fn"><a href="#fn-4" id="fr-4d">4</a></sup> RMAT designation provides all the benefits of the Fast Track and Breakthrough Therapy programs, including early and frequent FDA interaction.<sup class="fn"><a href="#fn-7" id="fr-7b">7</a></sup></p>
+
+    <ol class="miles reveal" style="--d:.14s">
+      <li><time>Mar&ndash;Apr 2026</time>FDA IND clearance and Danish Medicines Agency approval<sup class="fn"><a href="#fn-8" id="fr-8">8</a></sup></li>
+      <li><time>Jul 2026</time>FDA grants RMAT designation<sup class="fn"><a href="#fn-3" id="fr-3c">3</a></sup></li>
+      <li><time>Oct 2026</time>135 patients randomized<sup class="fn"><a href="#fn-9" id="fr-9">9</a></sup></li>
+      <li><time>Nov 2026</time>Independent DSMB completes a positive interim safety review of 85 patients<sup class="fn"><a href="#fn-5" id="fr-5b">5</a></sup></li>
+      <li><time>Dec 2026</time>Enrollment complete: 181 patients randomized in the US, Denmark and Poland; Type B RMAT meeting with the FDA scheduled for December 8<sup class="fn"><a href="#fn-4" id="fr-4e">4</a></sup></li>
+      <li class="next"><time>By end of Q2 2027</time>Six-month topline data expected</li>
+    </ol>
+  </div></div>
+  <div class="half art art-mob">
+    <figure class="mob-fig">
+      <img src="img/mobility-before-after.svg" width="513" height="419" loading="lazy" alt="Company illustration of the goal: a patient with static, limited mobility before, and improved mobility and independence after">
+      <figcaption>Company illustration of the treatment goal, enlivex.com</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="treasury" class="split treasury" aria-labelledby="tr-h">
+  <div class="half field tr-field"><div class="half-in">
+    <p class="tr-word" aria-hidden="true">RAIN</p>
+    <p class="tr-sub">Primary treasury reserve asset since November 2025<sup class="fn"><a href="#fn-10" id="fr-10">10</a></sup></p>
+    <a class="btn btn-light" href="https://enlivex.com/dashboard/?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=enlivex-ir-2026-12&amp;utm_content=treasury" target="_blank" rel="noopener">See the company&rsquo;s treasury dashboard <span class="arw" aria-hidden="true">&rarr;</span></a>
+  </div></div>
+  <div class="half tr-copy"><div class="half-in">
+    <span class="eyebrow reveal">Treasury strategy</span>
+    <h2 id="tr-h" class="reveal" style="--d:.06s">Powered by a prediction markets treasury</h2>
+    <p class="reveal" style="--d:.1s">With its November 2025 private placement, Enlivex launched a Treasury Reserve Policy centered on RAIN, the governance and utility token of a decentralized predictions and options protocol on the Arbitrum blockchain. The company describes the result as a dual strategy: quality longevity therapeutics alongside exposure to the emerging prediction markets ecosystem.<sup class="fn"><a href="#fn-10" id="fr-10b">10</a></sup><sup class="fn"><a href="#fn-1" id="fr-1b">1</a></sup></p>
+    <p class="reveal" style="--d:.14s">Enlivex holds its RAIN with a third-party custodian, in segregated qualified custodial accounts in the company&rsquo;s name, on a passive, non-yield-generating basis.<sup class="fn"><a href="#fn-11" id="fr-11">11</a></sup> Unaudited mark-to-market treasury metrics are published on the company&rsquo;s dashboard; audited and reviewed figures are in its SEC filings.</p>
+  </div></div>
+</section>
+
+<section id="company" class="split company sec-white" aria-labelledby="co-h">
+  <div class="half"><div class="half-in">
+    <span class="eyebrow reveal">Leadership</span>
+    <h2 id="co-h" class="reveal" style="--d:.06s">Led by the team behind PROLOR Biotech</h2>
+    <p class="reveal" style="--d:.1s">Executive Chairman Shai Novik founded PROLOR Biotech, whose lead product was partnered with Pfizer; the company was sold in 2013 in a $590 million transaction. CEO Oren Hershkovitz spent nearly a decade at PROLOR, leading manufacturing, non-clinical and clinical development.<sup class="fn"><a href="#fn-10" id="fr-10c">10</a></sup></p>
+    <ul class="people reveal" style="--d:.14s">
+      <li><span class="ini" aria-hidden="true">SN</span><b>Shai Novik, MBA</b><span>Executive Chairman, since 2014</span></li>
+      <li><span class="ini" aria-hidden="true">OH</span><b>Oren Hershkovitz, Ph.D.</b><span>Chief Executive Officer, since 2019</span></li>
+      <li><span class="ini" aria-hidden="true">EG</span><b>Einat Galamidi, M.D.</b><span>Chief Medical Officer, since 2025</span></li>
+      <li><span class="ini" aria-hidden="true">SS</span><b>Shachar Shlosberger, CPA</b><span>Chief Financial Officer, since 2016</span></li>
+    </ul>
+  </div></div>
+  <div class="half field cap-field"><div class="half-in">
+    <span class="eyebrow">Capital</span>
+    <p class="cap-big">$7.5M<span>registered direct offering priced November 16, 2026, at a 10.5% premium to market under Nasdaq rules<sup class="fn"><a href="#fn-12" id="fr-12">12</a></sup></span></p>
+    <ul class="cap-list">
+      <li>$0.5 million at the initial closing, then ten monthly closings of $0.7 million from December 2026 to about September 2027, committed subject to continued listing<sup class="fn"><a href="#fn-12" id="fr-12b">12</a></sup></li>
+      <li>Nasdaq confirmed on November 24, 2026 that Enlivex had regained compliance with the bid price rule<sup class="fn"><a href="#fn-13" id="fr-13">13</a></sup></li>
+      <li>Resources focused on executing the Phase IIb trial under the cost reduction plan announced October 19, 2026<sup class="fn"><a href="#fn-14" id="fr-14">14</a></sup></li>
+      <li>Cash and cash equivalents of $5.5M at June 30, 2026 (unaudited)<sup class="fn"><a href="#fn-11" id="fr-11b">11</a></sup>; 1,532,077 ordinary shares outstanding at November 10, 2026<sup class="fn"><a href="#fn-15" id="fr-15">15</a></sup></li>
+    </ul>
+  </div></div>
+</section>
+
+<section id="investors" class="split investors sec-tint" aria-labelledby="inv-h">
+  <div class="half"><div class="half-in">
+    <span class="eyebrow reveal">Investors</span>
+    <h2 id="inv-h" class="reveal" style="--d:.06s">Go deeper with Enlivex</h2>
+    <p class="reveal" style="--d:.1s">The June 2026 investor and clinical presentations, the financial reports and every SEC filing are on the company&rsquo;s investor site.</p>
+    <div class="inv-ctas reveal" style="--d:.14s">
+      <a class="btn btn-primary" href="https://investors.enlivex.com/wp-content/uploads/2026/06/Enlivex_Investor_Deck_June24-2026.pdf?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=enlivex-ir-2026-12&amp;utm_content=investors" target="_blank" rel="noopener">View Investor Presentation <span class="arw" aria-hidden="true">&rarr;</span></a>
+      <a class="btn btn-ghost" href="https://investors.enlivex.com/wp-content/uploads/2026/06/Enlivex_Clinical_Deck_June2026.pdf?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=enlivex-ir-2026-12&amp;utm_content=investors" target="_blank" rel="noopener">View Clinical Presentation</a>
+      <a class="btn btn-ghost" href="https://investors.enlivex.com/sec-filings/?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=enlivex-ir-2026-12&amp;utm_content=investors" target="_blank" rel="noopener">Explore Financial Results</a>
+      <a class="btn btn-ghost" href="https://investors.enlivex.com/?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=enlivex-ir-2026-12&amp;utm_content=alerts#mc_embed_shell" target="_blank" rel="noopener">Subscribe to the Enlivex newsletter</a>
+    </div>
+    <div class="contact reveal" style="--d:.18s">
+      <div><h3>Investor contact</h3>
+      <p>Shachar Shlosberger<br>Chief Financial Officer<br><a href="mailto:shachar@enlivex.com">shachar@enlivex.com</a></p></div>
+      <div><h3>Headquarters</h3>
+      <p>Enlivex Ltd.<br>14 Einstein Street<br>Nes Ziona, Israel</p></div>
+    </div>
+  </div></div>
+  <div class="half news-half"><div class="half-in">
+    <h3 class="news-h">Recent news</h3>
+    <ol class="news">
+      <li><time datetime="2026-12-02">Dec 2, 2026</time><a href="https://www.sec.gov/Archives/edgar/data/1596812/000121390026125718/ea031416501ex99-1.htm" target="_blank" rel="noopener">Enlivex Completes Enrollment in Phase IIb Trial of Allocetra&trade; in Knee Osteoarthritis; 6-Month Topline Data Expected by End of Q2 2027</a></li>
+      <li><time datetime="2026-11-23">Nov 23, 2026</time><a href="https://www.sec.gov/Archives/edgar/data/1596812/000121390026122905/ea031320401ex99-1.htm" target="_blank" rel="noopener">Enlivex to Align with FDA on Allocetra&trade; Clinical Path to Potential BLA Submission in Knee Osteoarthritis at First RMAT Meeting</a></li>
+      <li><time datetime="2026-11-18">Nov 18, 2026</time><a href="https://www.sec.gov/Archives/edgar/data/1596812/000121390026121615/ea031188401ex99-1.htm" target="_blank" rel="noopener">Enlivex Announces Positive Interim DSMB Safety Review, Supporting Continued Enrollment in Phase IIb Knee Osteoarthritis Trial</a></li>
+      <li><time datetime="2026-11-02">Nov 2, 2026</time><a href="https://www.sec.gov/Archives/edgar/data/1596812/000121390026114686/ea031044001ex99-1.htm" target="_blank" rel="noopener">Enlivex Announces Favorable 12-Month Topline Data from Phase I/IIa Allocetra Trial, Demonstrating Durable Treatment Response</a></li>
+    </ol>
+    <a class="all-news" href="https://investors.enlivex.com/press-releases/?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=enlivex-ir-2026-12&amp;utm_content=news" target="_blank" rel="noopener">All press releases <span aria-hidden="true">&rarr;</span></a>
+  </div></div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+<div class="foot-top">
+  <img class="foot-logo" src="img/logo-white.svg" width="150" height="37" alt="Enlivex">
+  <p class="foot-tag">The Quality Longevity Company</p>
+  <p class="footer-links"><a href="https://investors.enlivex.com/?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=enlivex-ir-2026-12&amp;utm_content=footer" target="_blank" rel="noopener">Official investor relations</a><a href="https://investors.enlivex.com/sec-filings/?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=enlivex-ir-2026-12&amp;utm_content=footer" target="_blank" rel="noopener">SEC filings</a><a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;CIK=0001596812&amp;type=&amp;dateb=&amp;owner=include&amp;count=40" target="_blank" rel="noopener">EDGAR filing index</a><a href="https://investors.enlivex.com/?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=enlivex-ir-2026-12&amp;utm_content=footer-alerts#mc_embed_shell" target="_blank" rel="noopener">Newsletter</a><a href="https://enlivex.com/?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=enlivex-ir-2026-12&amp;utm_content=footer" target="_blank" rel="noopener">enlivex.com</a></p>
+</div>
+<div class="sources-wrap">
+<p class="sources-h">Sources</p>
+<ol class="sources">
+  <li id="fn-1"><a href="https://investors.enlivex.com/wp-content/uploads/2026/06/Enlivex_Investor_Deck_June24-2026.pdf" target="_blank" rel="noopener">Enlivex Investor Presentation, June 24, 2026</a> (&ldquo;The Quality Longevity Company, Powered by a Prediction Markets Treasury&rdquo;) and the company boilerplate in its press releases, e.g. <a href="https://www.sec.gov/Archives/edgar/data/1596812/000121390026125718/ea031416501ex99-1.htm" target="_blank" rel="noopener">Exhibit 99.1 to the Form 6-K of Dec 2, 2026</a></li>
+  <li id="fn-2"><a href="https://www.sec.gov/Archives/edgar/data/1596812/000121390026114686/ea031044001ex99-1.htm" target="_blank" rel="noopener">&ldquo;Enlivex Announces Favorable 12-Month Topline Data from Phase I/IIa Allocetra Trial, Demonstrating Durable Treatment Response&rdquo;</a>, press release, Nov 2, 2026 (Exhibit 99.1 to Form 6-K)</li>
+  <li id="fn-3"><a href="https://www.sec.gov/Archives/edgar/data/1596812/000121390026077364/ea029772501_ex99-1.htm" target="_blank" rel="noopener">&ldquo;Enlivex Receives FDA Regenerative Medicine Advanced Therapy (RMAT) Designation for Allocetra&trade; in Age-Related Knee Osteoarthritis&rdquo;</a>, press release, Jul 13, 2026 (Exhibit 99.1 to Form 6-K)</li>
+  <li id="fn-4"><a href="https://www.sec.gov/Archives/edgar/data/1596812/000121390026125718/ea031416501ex99-1.htm" target="_blank" rel="noopener">&ldquo;Enlivex Completes Enrollment in Phase IIb Trial of Allocetra&trade; in Knee Osteoarthritis; 6-Month Topline Data Expected by End of Q2 2027&rdquo;</a>, press release, Dec 2, 2026 (Exhibit 99.1 to Form 6-K); knee replacement figure as cited there to the American Academy of Orthopaedic Surgeons, OrthoInfo</li>
+  <li id="fn-5"><a href="https://www.sec.gov/Archives/edgar/data/1596812/000121390026121615/ea031188401ex99-1.htm" target="_blank" rel="noopener">&ldquo;Enlivex Announces Positive Interim DSMB Safety Review, Supporting Continued Enrollment in Phase IIb Knee Osteoarthritis Trial&rdquo;</a>, press release, Nov 18, 2026 (Exhibit 99.1 to Form 6-K)</li>
+  <li id="fn-6"><a href="https://allocetra.enlivex.com/" target="_blank" rel="noopener">allocetra.enlivex.com</a> (mode of action, manufacturing process, how it works; viewed Dec 11, 2026) and the <a href="https://investors.enlivex.com/wp-content/uploads/2026/06/Enlivex_Clinical_Deck_June2026.pdf" target="_blank" rel="noopener">Enlivex Clinical Development presentation, June 2026</a> (slides 6 to 9, including the cited Mevorach publications)</li>
+  <li id="fn-7"><a href="https://www.sec.gov/Archives/edgar/data/1596812/000121390026122905/ea031320401ex99-1.htm" target="_blank" rel="noopener">&ldquo;Enlivex to Align with FDA on Allocetra&trade; Clinical Path to Potential BLA Submission in Knee Osteoarthritis at First RMAT Meeting&rdquo;</a>, press release, Nov 23, 2026 (Exhibit 99.1 to Form 6-K)</li>
+  <li id="fn-8"><a href="https://www.sec.gov/Archives/edgar/data/1596812/000121390026058130/ea029122901ex99-1.htm" target="_blank" rel="noopener">&ldquo;Enlivex Announces Dosing Of First Patient In The United States As Part Of Its Phase 2b Trial of Allocetra in Age-Related Primary Moderate-to-Severe Knee Osteoarthritis&rdquo;</a>, press release, May 18, 2026 (Exhibit 99.1 to Form 6-K)</li>
+  <li id="fn-9"><a href="https://www.sec.gov/Archives/edgar/data/1596812/000121390026113103/ea030985701ex99-1.htm" target="_blank" rel="noopener">&ldquo;Enlivex Announces Randomization of 135 Patients in Phase 2b Trial of Allocetra in Age-Related Primary Moderate-to-Severe Knee Osteoarthritis&rdquo;</a>, press release, Oct 28, 2026 (Exhibit 99.1 to Form 6-K)</li>
+  <li id="fn-10"><a href="https://www.sec.gov/Archives/edgar/data/1596812/000121390026033857/ea0282960-20f_enlivex.htm" target="_blank" rel="noopener">Annual Report on Form 20-F for the year ended December 31, 2025</a>, filed Mar 25, 2026: Treasury Reserve Policy launched November 24, 2025; directors and senior management</li>
+  <li id="fn-11"><a href="https://www.sec.gov/Archives/edgar/data/1596812/000121390026103516/ea030649401ex99-1.htm" target="_blank" rel="noopener">Unaudited condensed consolidated financial statements as of June 30, 2026</a> (Exhibit 99.1 to Form 6-K, Sep 25, 2026): cash and cash equivalents, digital asset custody</li>
+  <li id="fn-12"><a href="https://www.sec.gov/Archives/edgar/data/1596812/000121390026120146/ea031165001ex99-1.htm" target="_blank" rel="noopener">&ldquo;Enlivex Announces Pricing of $7.5 Million Registered Direct Offering Priced At-The-Market Under Nasdaq Rules&rdquo;</a>, press release, Nov 16, 2026 (Exhibit 99.1 to Form 6-K)</li>
+  <li id="fn-13"><a href="https://www.sec.gov/Archives/edgar/data/1596812/000121390026124690/ea031382301ex99-1.htm" target="_blank" rel="noopener">&ldquo;Enlivex Regains Nasdaq Compliance; Ordinary Shares Continue to be Listed and Traded on the Nasdaq Stock Market&rdquo;</a>, press release, Nov 30, 2026 (Exhibit 99.1 to Form 6-K)</li>
+  <li id="fn-14"><a href="https://www.sec.gov/Archives/edgar/data/1596812/000121390026110486/ea030897301ex99-1.htm" target="_blank" rel="noopener">Cost reduction plan press release, Oct 19, 2026</a> (Exhibit 99.1 to Form 6-K)</li>
+  <li id="fn-15"><a href="https://www.sec.gov/Archives/edgar/data/1596812/000121390026121438/ea031082401ex99-1.htm" target="_blank" rel="noopener">Notice and proxy statement for the Extraordinary General Meeting of Shareholders</a> (Exhibit 99.1 to Form 6-K, Nov 17, 2026): ordinary shares outstanding as of Nov 10, 2026</li>
+</ol>
+</div>
+    <p class="fls"><b>About this page:</b> This is an independent design concept and is not the official Enlivex investor relations website. It is not affiliated with, endorsed by, or maintained by Enlivex Ltd. Figures were assembled from public materials at a point in time and may be outdated; verify every figure against the company's official SEC filings. For official information, visit <a href="https://investors.enlivex.com/">investors.enlivex.com</a>.</p>
+    <p class="fls"><b>Forward-Looking Statements:</b> This website contains forward-looking statements within the meaning of the Private Securities Litigation Reform Act of 1995, including statements regarding the timing, conduct and results of the Phase IIb trial of Allocetra in knee osteoarthritis, including the expected six-month topline data by the end of the second quarter of 2027; the risk that results from subgroup analyses and small patient populations, such as the age 64+ Phase I/IIa results, may not be replicated in larger trials; the outcome of interactions with the FDA, noting that RMAT designation is not an approval and may not lead to faster development or review; the company's need for additional financing and the risk that investors fail to fund the monthly closings of its registered direct offering, which are subject to continued listing; continued listing on The Nasdaq Stock Market, including the minimum bid price requirement; dilution from future financings; the highly volatile price, trading volume and liquidity of RAIN and other digital assets held under the company's treasury strategy, and the legal, regulatory, tax and custody uncertainty that surrounds them; the effects of the October 2026 cost reduction plan; and the protection of its intellectual property. These statements involve known and unknown risks, uncertainties, and other factors that may cause actual results to differ materially from those expressed or implied. We undertake no obligation to update any forward-looking statements except as required by law. See the company's SEC filings, including its most recent annual report on Form 20-F and its reports on Form 6-K, for a full discussion of risk factors.</p>
+    <p class="market-note">Market data, where shown, is delayed at least 15 minutes and provided for this concept only. Real-time quotes and official figures are available through the company's investor relations site and SEC filings. This page shows no share quote and no treasury valuation; the company publishes its own unaudited treasury metrics on its dashboard. Figures are from Enlivex's Form 20-F for 2025, its Form 6-K reports through December 3, 2026, including the unaudited interim financial statements as of June 30, 2026, and its June 2026 investor and clinical presentations, the latest available when this page was built.</p>
+  </div>
+</footer>
+
+<script>
+/* mediaconsole motion: inlined by scaffold.mjs at the end of body, identical on every page; never edit it.
+   Sets html.js, runs the ONE reveal observer (fires the mc:reveal hook), scroll-spy, hamburger aria, and the
+   #hero-motif .paused toggle (off-screen, hidden tab, [data-motif-toggle]). Null-guarded: a failure reveals everything. */
+(function(){
+  var d=document,root=d.documentElement;
+  root.classList.add('js');
+  var reduce=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var hasIO='IntersectionObserver' in window;
+  function fire(el,name,detail){
+    var ev;
+    try{ev=new CustomEvent(name,{bubbles:true,detail:detail})}
+    catch(x){ev=d.createEvent('CustomEvent');ev.initCustomEvent(name,true,false,detail)}
+    el.dispatchEvent(ev);
+  }
+  /* mc:reveal fires ONCE per .reveal element, bubbling, as .in lands; detail.reduced is true under reduced motion.
+     Components hook here (counters.js) instead of adding a second observer. */
+  function show(el){
+    if(el.classList.contains('in'))return;
+    el.classList.add('in');
+    fire(el,'mc:reveal',{reduced:reduce});
+  }
+  try{
+    var els=[].slice.call(d.querySelectorAll('.reveal'));
+    if(reduce||!hasIO){els.forEach(show)}
+    else{
+      var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);show(e.target)}})},{threshold:.12});
+      els.forEach(function(el){io.observe(el)});
+    }
+  }catch(err){root.classList.remove('js');[].forEach.call(d.querySelectorAll('.reveal'),function(el){el.classList.add('in')})}
+  try{
+    var burger=d.querySelector('.nav-burger'),links=d.getElementById('nav-links'),nav=d.querySelector('.site-nav');
+    if(burger&&links){
+      var setOpen=function(o){links.classList.toggle('open',o);burger.setAttribute('aria-expanded',o?'true':'false')};
+      burger.addEventListener('click',function(){setOpen(!links.classList.contains('open'))});
+      links.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('a'))setOpen(false)});
+      d.addEventListener('keydown',function(e){if((e.key==='Escape'||e.key==='Esc')&&links.classList.contains('open')){setOpen(false);burger.focus()}});
+    }
+    if(nav){var onScroll=function(){nav.classList.toggle('scrolled',window.scrollY>8)};window.addEventListener('scroll',onScroll,{passive:true});onScroll()}
+  }catch(err){}
+  try{
+    var na=[].slice.call(d.querySelectorAll('.nav-links a[href^="#"]:not(.btn)'));
+    if(na.length&&hasIO){
+      var so=new IntersectionObserver(function(en){en.forEach(function(e){
+        if(!e.isIntersecting)return;var id='#'+e.target.id;
+        na.forEach(function(a){var on=a.getAttribute('href')===id;a.classList.toggle('active',on);if(on)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+      })},{rootMargin:'-40% 0px -55% 0px'});
+      na.forEach(function(a){var t=d.getElementById(a.getAttribute('href').slice(1));if(t)so.observe(t)});
+    }
+  }catch(err){}
+  /* hero motif pause: toggles .paused on #hero-motif (off-screen, hidden tab, or the user's [data-motif-toggle]).
+     The class is the whole contract: substrate CSS pauses every CSS animation inside it; JS motifs watch it (wave.js). */
+  try{
+    var motif=d.getElementById('hero-motif');
+    if(motif&&!reduce){
+      var hero=d.getElementById('hero')||motif,hv=true,user=false,tg=[].slice.call(d.querySelectorAll('[data-motif-toggle]'));
+      var sm=function(){var p=user||!hv||d.hidden;motif.classList.toggle('paused',p)};
+      if(hasIO)new IntersectionObserver(function(en){en.forEach(function(e){hv=e.isIntersecting});sm()},{threshold:0}).observe(hero);
+      d.addEventListener('visibilitychange',sm);
+      tg.forEach(function(b){
+        b.setAttribute('aria-pressed','false');
+        b.addEventListener('click',function(){user=!user;tg.forEach(function(t){t.setAttribute('aria-pressed',user?'true':'false')});sm()});
+      });
+    }
+  }catch(err){}
+})();
+</script>
+</body>
+</html>
